@@ -58,7 +58,8 @@ namespace TreePlanQAQ.Editor
             
             // 显示配置信息
             EditorGUILayout.LabelField("当前生长值:", controller.CurrentGrowth.ToString("F2"));
-            EditorGUILayout.LabelField("当前阶段:", controller.CurrentStage.ToString());
+            string stageText = ((int)controller.CurrentStage >= 6) ? "成熟" : controller.CurrentStage.ToString();
+            EditorGUILayout.LabelField("当前阶段:", stageText);
             
             GUILayout.Space(5);
             EditorGUILayout.LabelField("阶段配置:", EditorStyles.boldLabel);
@@ -140,11 +141,15 @@ namespace TreePlanQAQ.Editor
             {
                 "OrangeTree_Seed",
                 "OrangeTree_Sprout",
+                "OrangeTree_Seedling",
+                "OrangeTree_YoungTree",
+                "OrangeTree_MatureTree",
+                "OrangeTree_Fruiting",
+                "OrangeTree_Harvest",
+                // 兼容旧命名，避免历史资源仍然可用时被误判
                 "OrangeTree_Seeding",
                 "OrangeTree_YoungTreet",
-                "OrangeTree_MatureTree",
-                "OrangeTree_Fruting",
-                "OrangeTree_Harvest"
+                "OrangeTree_Fruting"
             };
             
             foreach (string modelName in modelNames)
